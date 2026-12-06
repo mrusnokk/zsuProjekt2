@@ -2,7 +2,7 @@
 <html lang="cs">
 <head>
 <meta charset="UTF-8">
-<title>Predikce komerčního úspěchu videoher — Prezentace</title>
+<title>Predikce komerčního úspěchu videoher</title>
 <style>
   @page {
     size: 1280px 720px;
@@ -15,15 +15,15 @@
   }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    color: #1e293b;
-    background: #ffffff; 
+    color: #111827;
+    background: #ffffff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
   .slide {
     width: 1280px;
     height: 720px;
-    padding: 44px 56px 38px 56px;
+    padding: 52px 68px 46px 68px;
     position: relative;
     overflow: hidden;
     page-break-after: always;
@@ -36,160 +36,94 @@
     page-break-after: auto;
     break-after: auto;
   }
-  .top-bar {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 6px;
-    background: linear-gradient(90deg, #1d4ed8 0%, #3b82f6 65%, #93c5fd 100%);
-  }
   .footer {
     position: absolute;
-    bottom: 16px;
-    left: 56px;
-    right: 56px;
+    bottom: 20px;
+    left: 68px;
+    right: 68px;
     display: flex;
     justify-content: space-between;
     font-size: 13px;
-    color: #64748b;
-    border-top: 1px solid #e2e8f0;
-    padding-top: 8px;
+    color: #9ca3af;
   }
   h2 {
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 700;
-    color: #0f172a;
-    margin-bottom: 18px;
+    color: #111827;
+    margin-bottom: 24px;
     padding-bottom: 10px;
-    border-bottom: 2px solid #e2e8f0;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    border-bottom: 2px solid #e5e7eb;
   }
-  .num-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: #1d4ed8;
-    color: #ffffff;
-    font-size: 18px;
+  h2 span {
+    color: #1d4ed8;
+    margin-right: 8px;
+  }
+  h3 {
+    font-size: 20px;
     font-weight: 700;
-    flex-shrink: 0;
+    color: #1d4ed8;
+    margin-bottom: 10px;
+    margin-top: 6px;
   }
   ul {
-    margin-left: 22px;
-    line-height: 1.5;
-    font-size: 20px;
+    margin-left: 24px;
+    line-height: 1.55;
+    font-size: 21px;
   }
   li {
-    margin-bottom: 8px;
-  }
-  li strong {
-    color: #0f172a;
+    margin-bottom: 10px;
   }
   code {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     font-size: 0.88em;
-    background: #f1f5f9;
-    color: #1e40af;
+    background: #f3f4f6;
+    color: #1e3a8a;
     padding: 2px 6px;
     border-radius: 4px;
   }
   .cols-2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 48px;
     flex: 1;
     align-items: start;
   }
-  .cols-wide-left {
+  .cols-chart {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
-    gap: 28px;
+    gap: 36px;
     flex: 1;
     align-items: center;
   }
-  .cols-wide-right {
+  .cols-err {
     display: grid;
-    grid-template-columns: 0.92fr 1.08fr;
-    gap: 28px;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 36px;
     flex: 1;
     align-items: center;
   }
-  .card {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-left: 4px solid #1d4ed8;
-    border-radius: 8px;
-    padding: 18px 22px;
-  }
-  .card.warn {
-    border-left-color: #d97706;
-    background: #fffbeb;
-  }
-  .card.green {
-    border-left-color: #16a34a;
-    background: #f0fdf4;
-  }
-  .card h3 {
-    font-size: 20px;
-    color: #0f172a;
-    margin-bottom: 10px;
-  }
-  .card ul {
-    font-size: 18px;
-    line-height: 1.48;
-  }
-  .kpi-row {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+  .fig {
+    text-align: center;
     margin-bottom: 18px;
   }
-  .kpi {
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 14px 16px;
-    text-align: center;
-  }
-  .kpi.highlight {
-    background: #eff6ff;
-    border-color: #bfdbfe;
-  }
-  .kpi .val {
-    font-size: 30px;
-    font-weight: 800;
-    color: #1d4ed8;
-    line-height: 1.15;
-  }
-  .kpi .lbl {
-    font-size: 13px;
-    color: #475569;
-    margin-top: 4px;
-    font-weight: 600;
+  .fig img {
+    max-width: 100%;
+    height: auto;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 16.5px;
-    margin-top: 6px;
+    font-size: 17.5px;
   }
   th {
-    background: #f1f5f9;
-    color: #0f172a;
     text-align: left;
     padding: 8px 10px;
-    border-bottom: 2px solid #cbd5e1;
+    border-bottom: 2px solid #111827;
     font-weight: 700;
   }
   td {
-    padding: 7px 10px;
-    border-bottom: 1px solid #e2e8f0;
+    padding: 8px 10px;
+    border-bottom: 1px solid #e5e7eb;
   }
   th.num, td.num {
     text-align: right;
@@ -201,141 +135,104 @@
   tr.best td {
     color: #1e3a8a;
   }
-  .fig-box {
+  .metrics-strip {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #e5e7eb;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 8px;
+    margin-bottom: 18px;
+  }
+  .metric-item {
     text-align: center;
-    margin-bottom: 12px;
+    flex: 1;
   }
-  .fig-box img {
-    max-width: 100%;
-    height: auto;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    background: #ffffff;
+  .metric-item .v {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1d4ed8;
   }
-  /* Title slide */
+  .metric-item .k {
+    font-size: 14px;
+    color: #6b7280;
+    margin-top: 2px;
+  }
+  .bottom-points {
+    margin-top: 6px;
+  }
+  .bottom-points ul {
+    font-size: 19.5px;
+    line-height: 1.5;
+  }
+  /* Clean minimal title slide */
   .title-slide {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 62%, #1d4ed8 100%);
-    color: #ffffff;
     justify-content: center;
-    padding: 64px 72px;
+    padding-left: 96px;
+    border-left: 14px solid #1d4ed8;
   }
-  .title-tag {
-    display: inline-block;
-    background: rgba(59, 130, 246, 0.25);
-    border: 1px solid rgba(147, 197, 253, 0.5);
-    color: #bfdbfe;
-    font-size: 15px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 22px;
-    letter-spacing: 0.03em;
+  .title-kicker {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d4ed8;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
   }
   .title-slide h1 {
-    font-size: 50px;
+    font-size: 52px;
     font-weight: 800;
+    color: #111827;
     line-height: 1.15;
     margin-bottom: 16px;
-    color: #ffffff;
   }
   .title-sub {
     font-size: 24px;
-    color: #cbd5e1;
-    margin-bottom: 42px;
-    font-weight: 400;
+    color: #4b5563;
+    margin-bottom: 56px;
   }
   .title-meta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 44px;
-  }
-  .title-stat {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 10px;
-    padding: 16px 20px;
-  }
-  .title-stat .v {
-    font-size: 28px;
-    font-weight: 800;
-    color: #93c5fd;
-  }
-  .title-stat .k {
-    font-size: 14px;
-    color: #e2e8f0;
-    margin-top: 4px;
-  }
-  .title-author {
-    font-size: 16px;
-    color: #cbd5e1;
-    border-top: 1px solid rgba(255, 255, 255, 0.2);
-    padding-top: 18px;
-    display: flex;
-    justify-content: space-between;
-  }
-  .small-note {
-    font-size: 15px;
-    color: #64748b;
-    margin-top: 8px;
+    font-size: 17px;
+    color: #6b7280;
+    line-height: 1.8;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+    max-width: 720px;
   }
 </style>
 </head>
 <body>
 
-<!-- SLIDE 1: TITLE -->
+<!-- SLIDE 1 -->
 <section class="slide title-slide">
-  <div>
-    <div class="title-tag">ZÁKLADY STROJOVÉHO UČENÍ — PROJEKT, ČÁST 2</div>
-    <h1>Predikce komerčního úspěchu videoher</h1>
-    <div class="title-sub">Binární klasifikace na datasetu Video Game Sales with Ratings</div>
-
-    <div class="title-meta">
-      <div class="title-stat">
-        <div class="v">16 713 her</div>
-        <div class="k">vyčištěný dataset (12,4 % hitů ≥ 1M)</div>
-      </div>
-      <div class="title-stat">
-        <div class="v">HistGradientBoosting</div>
-        <div class="k">ladění v Optuně + optimální práh 0,26</div>
-      </div>
-      <div class="title-stat">
-        <div class="v">ROC-AUC 0,893</div>
-        <div class="k">F1 0,589 | PR-AUC 0,634 na test setu</div>
-      </div>
-    </div>
-
-    <div class="title-author">
-      <span>Dataset: Video_Games_Sales_as_at_22_Dec_2016.csv (Kaggle)</span>
-      <span>Autor: rus0130</span>
-    </div>
+  <div class="title-kicker">Základy strojového učení — Projekt, část 2</div>
+  <h1>Predikce komerčního úspěchu videoher</h1>
+  <div class="title-sub">Binární klasifikace na datasetu Video Game Sales with Ratings</div>
+  <div class="title-meta">
+    Dataset: <code>Video_Games_Sales_as_at_22_Dec_2016.csv</code> (Kaggle)<br>
+    Autor: <strong>mrusnokk</strong>
   </div>
 </section>
 
-<!-- SLIDE 2: GOAL & DATA PREP -->
+<!-- SLIDE 2 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">1</span> Cíl projektu a čištění dat</h2>
-  <div class="cols-2">
-    <div class="card">
-      <h3>Definice úlohy (binární klasifikace)</h3>
+  <h2><span>1.</span>Úloha a čištění dat</h2>
+  <div class="cols-2" style="margin-top: 14px;">
+    <div>
+      <h3>Definice klasifikace</h3>
       <ul>
-        <li>Cílem je předpovědět, zda se videohra stane <strong>komerčním hitem</strong>:
-          <br><code>is_hit = 1</code> pro <code>Global_Sales &ge; 1,0 mil.</code> kusů
-          <br><code>is_hit = 0</code> pro běžnou hru (<code>&lt; 1,0 mil.</code>)</li>
-        <li><strong>Scénář predikce:</strong> krátce po vydání hry na základě jejích vlastností a úvodních recenzí.</li>
-        <li><strong>9 čistých příznaků:</strong>
-          <br>číselné: <code>Year_of_Release</code>, <code>Critic_Score</code>, <code>Critic_Count</code>, <code>User_Score</code>
-          <br>kategorické: <code>Platform</code>, <code>Genre</code>, <code>Rating</code>, <code>Publisher</code>, <code>Developer</code></li>
+        <li><strong>Hit (1):</strong> <code>Global_Sales &ge; 1,0 mil.</code></li>
+        <li><strong>Běžná hra (0):</strong> <code>Global_Sales &lt; 1,0 mil.</code></li>
+        <li><strong>Číselné příznaky (4):</strong><br><code>Year_of_Release</code>, <code>Critic_Score</code>, <code>Critic_Count</code>, <code>User_Score</code></li>
+        <li><strong>Kategorické příznaky (5):</strong><br><code>Platform</code>, <code>Genre</code>, <code>Rating</code>, <code>Publisher</code>, <code>Developer</code></li>
       </ul>
     </div>
-    <div class="card warn">
-      <h3>Nalezené chyby a čištění (16 719 &rarr; 16 713)</h3>
+    <div>
+      <h3>Čištění (16 719 &rarr; 16 713 her)</h3>
       <ul>
-        <li><code>User_Score</code> načten jako text kvůli <strong>2 425× hodnotě <code>"tbd"</code></strong> &rarr; převedeno na <code>NaN</code> a <code>float</code>.</li>
-        <li><strong>2 poškozené řádky</strong> bez názvu a žánru &rarr; odstraněny.</li>
-        <li><strong>4 anomálie</strong> s rokem vydání <code>&gt; 2016</code> (včetně DS hry z roku 2020, ač data jsou k 12/2016) &rarr; odstraněny.</li>
-        <li><strong>Chybějící recenze:</strong> u <strong>51,3 %</strong> her chybí <code>Critic_Score</code> a <code>Critic_Count</code>, u ~40 % <code>Developer</code> a <code>Rating</code> &rarr; <em>nebyly smazány</em>.</li>
+        <li><code>User_Score == "tbd"</code> (2 425&times;) &rarr; <code>NaN</code>, převod na <code>float</code></li>
+        <li>Smazány 2 řádky bez názvu a žánru</li>
+        <li>Smazány 4 chybné řádky s rokem <code>&gt; 2016</code></li>
+        <li>51,3 % chybějících <code>Critic_Score</code> ponecháno v datech</li>
       </ul>
     </div>
   </div>
@@ -345,28 +242,17 @@
   </div>
 </section>
 
-<!-- SLIDE 3: IMBALANCE & MISSINGNESS -->
+<!-- SLIDE 3 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">2</span> Nevyváženost tříd a signál v chybějících hodnotách</h2>
-  <div class="fig-box">
-    <img src="figures/fig_1_eda.png" style="max-height: 305px;" alt="Target balance and Critic_Score missingness">
+  <h2><span>2.</span>Nevyváženost tříd a chybějící recenze</h2>
+  <div class="fig">
+    <img src="figures/fig_1_eda.png" style="max-height: 390px;" alt="Rozdeleni trid a Critic_Score">
   </div>
-  <div class="cols-2">
-    <div class="card" style="padding: 14px 18px;">
-      <h3>Proč nestačí Accuracy</h3>
-      <ul style="font-size: 17px;">
-        <li>Hity tvoří jen <strong>12,42 %</strong> (2 075 her), běžné hry <strong>87,58 %</strong> (14 638).</li>
-        <li>Hloupý model tipující pořád <code>0</code> získá <strong>87,6 % accuracy</strong>, ale nenajde žádný hit &rarr; hodnotíme <strong>F1, Precision, Recall, ROC-AUC a PR-AUC</strong>.</li>
-      </ul>
-    </div>
-    <div class="card green" style="padding: 14px 18px;">
-      <h3>Absence recenze nese informaci</h3>
-      <ul style="font-size: 17px;">
-        <li>Hry <strong>bez <code>Critic_Score</code></strong> jsou hitem jen v <strong>8,36 %</strong> případů.</li>
-        <li>Hry <strong>s <code>Critic_Score</code></strong> dosahují <strong>16,69 %</strong> (dvojnásobek) &rarr; řádky nemažeme a přidáváme binární indikátor chybění.</li>
-      </ul>
-    </div>
+  <div class="bottom-points">
+    <ul>
+      <li><strong>12,4 % hitů vs. 87,6 % běžných her</strong> — samotná accuracy klame (samé nuly = 87,6 %, <code>F1 = 0</code>) &rarr; hodnotíme <strong>F1, Precision, Recall, ROC-AUC, PR-AUC</strong>.</li>
+      <li><strong>Absence <code>Critic_Score</code> nese signál:</strong> bez recenze jen <strong>8,4 %</strong> hitů oproti <strong>16,7 %</strong> s recenzí &rarr; řádky nemažeme.</li>
+    </ul>
   </div>
   <div class="footer">
     <span>Predikce komerčního úspěchu videoher</span>
@@ -374,29 +260,25 @@
   </div>
 </section>
 
-<!-- SLIDE 4: DATA LEAKAGE & PIPELINE -->
+<!-- SLIDE 4 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">3</span> Prevence Data Leakage a experimentální design</h2>
-  <div class="cols-2">
-    <div class="card warn">
-      <h3>Vyřazené sloupce (Data Leakage)</h3>
+  <h2><span>3.</span>Data Leakage a příprava dat</h2>
+  <div class="cols-2" style="margin-top: 14px;">
+    <div>
+      <h3>Vyřazené sloupce (Leakage)</h3>
       <ul>
-        <li><strong><code>NA / EU / JP / Other_Sales</code> a <code>Global_Sales</code>:</strong> regionální prodeje se přímo sčítají na <code>Global_Sales</code> &rarr; přímý target leakage.</li>
-        <li><strong><code>User_Count</code>:</strong> počet uživatelských recenzí roste až zpětně podle toho, kolik lidí si hru koupilo (následek prodejů, ne příčina).</li>
-        <li><strong><code>Name</code>:</strong> identifikátor hry; uložen bokem do <code>meta_df</code> čistě pro pozdější Error Analysis.</li>
+        <li><code>NA / EU / JP / Other_Sales</code> a <code>Global_Sales</code> — přímý součet dává cílovou proměnnou</li>
+        <li><code>User_Count</code> — roste až zpětně po prodejích</li>
+        <li><code>Name</code> — odložen do <code>meta_df</code> pro Error Analysis</li>
       </ul>
     </div>
-    <div class="card">
-      <h3>Ochrana test setu a Pipeline</h3>
+    <div>
+      <h3>Split &amp; Pipeline</h3>
       <ul>
-        <li><strong>Stratifikovaný split 80 / 20</strong> před jakýmkoli zpracováním:
-          <br>Train: <code>13 370</code> her (<code>12,42 %</code> hitů)
-          <br>Test: <code>3 343</code> her (<code>12,41 %</code> hitů) — <strong>uzamčeno do konce</strong></li>
-        <li><strong><code>ColumnTransformer</code> + <code>Pipeline</code></strong> (učí se vždy jen na train foldech):
-          <br>Čísla: <code>SimpleImputer(median, add_indicator=True)</code> + <code>StandardScaler</code>
-          <br>Texty: <code>"Missing"</code> + <code>OneHotEncoder(min_frequency=20)</code></li>
-        <li>Výsledek: <strong>199 příznaků, 0 NaN</strong> (bez exploze dimenzí u 1 696 studií).</li>
+        <li><strong>80 / 20</strong> (<code>stratify=y</code>) před úpravami:<br>Train 13 370 (12,42 %) | Test 3 343 (12,41 %, uzamčen)</li>
+        <li><strong>Čísla:</strong> medián + <code>add_indicator=True</code> + <code>StandardScaler</code></li>
+        <li><strong>Texty:</strong> <code>"Missing"</code> + <code>OneHotEncoder(min_frequency=20)</code></li>
+        <li>Výsledek: <strong>199 příznaků, 0 NaN</strong></li>
       </ul>
     </div>
   </div>
@@ -406,12 +288,11 @@
   </div>
 </section>
 
-<!-- SLIDE 5: BASELINE & MODEL COMPARISON -->
+<!-- SLIDE 5 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">4</span> Baseline a porovnání modelů (5-fold StratifiedKFold)</h2>
-  <div class="fig-box" style="margin-bottom: 10px;">
-    <img src="figures/fig_2_models.png" style="max-height: 270px;" alt="Model comparison">
+  <h2><span>4.</span>Porovnání modelů (5-fold StratifiedKFold)</h2>
+  <div class="fig" style="margin-bottom: 12px;">
+    <img src="figures/fig_2_models.png" style="max-height: 280px;" alt="Porovnani modelu">
   </div>
   <table>
     <thead>
@@ -436,7 +317,7 @@
         <td class="num">0,609</td>
       </tr>
       <tr>
-        <td>Random Forest (200 stromů)</td>
+        <td>Random Forest</td>
         <td class="num">0,903</td>
         <td class="num">0,702</td>
         <td class="num">0,390</td>
@@ -445,7 +326,7 @@
         <td class="num">0,573</td>
       </tr>
       <tr>
-        <td>Logistic Regression (baseline)</td>
+        <td>Logistic Regression</td>
         <td class="num">0,901</td>
         <td class="num">0,698</td>
         <td class="num">0,356</td>
@@ -454,7 +335,7 @@
         <td class="num">0,565</td>
       </tr>
       <tr>
-        <td>Dummy (most_frequent)</td>
+        <td>Dummy (<code>most_frequent</code>)</td>
         <td class="num">0,876</td>
         <td class="num">0,000</td>
         <td class="num">0,000</td>
@@ -464,8 +345,8 @@
       </tr>
     </tbody>
   </table>
-  <div class="small-note" style="margin-top: 12px; color: #334155; font-size: 17px;">
-    <strong>Závěr:</strong> <code>Dummy</code> potvrdil past accuracy (87,6 %, ale <code>F1 = 0</code>). Vítězí <strong>HistGradientBoosting</strong>, ale všechny modely zachytí při výchozím prahu 0,50 jen ~40 % hitů (nízký Recall).
+  <div style="margin-top: 12px; font-size: 18px; color: #374151;">
+    Vítězí <strong>HistGradientBoosting</strong>, ale všechny modely zachytí při prahu 0,50 jen ~40 % hitů (nízký Recall).
   </div>
   <div class="footer">
     <span>Predikce komerčního úspěchu videoher</span>
@@ -473,28 +354,17 @@
   </div>
 </section>
 
-<!-- SLIDE 6: OPTUNA -->
+<!-- SLIDE 6 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">5</span> Optimalizace hyperparametrů v Optuně</h2>
-  <div class="fig-box">
-    <img src="figures/fig_3_optuna.png" style="max-height: 305px;" alt="Optuna optimization history and parameter importances">
+  <h2><span>5.</span>Ladění hyperparametrů (Optuna)</h2>
+  <div class="fig">
+    <img src="figures/fig_3_optuna.png" style="max-height: 390px;" alt="Optuna">
   </div>
-  <div class="cols-2">
-    <div class="card" style="padding: 14px 18px;">
-      <h3>Průběh a nejlepší konfigurace</h3>
-      <ul style="font-size: 17px;">
-        <li><strong>30 pokusů</strong> (<code>TPESampler</code>), 5-fold <code>StratifiedKFold</code> na <code>X_train</code>, cílová metrika <code>ROC-AUC</code>.</li>
-        <li>CV <code>ROC-AUC</code> mírně vzrostlo z <strong>0,8786 &rarr; 0,8805</strong> (výchozí nastavení už bylo velmi silné).</li>
-      </ul>
-    </div>
-    <div class="card green" style="padding: 14px 18px;">
-      <h3>Které hyperparametry rozhodovaly</h3>
-      <ul style="font-size: 17px;">
-        <li>Největší vliv měl jednoznačně <strong><code>max_leaf_nodes</code> (&gt;50 %)</strong>, následovaný <code>max_iter</code> (~19 %) a <code>min_samples_leaf</code> (~12 %).</li>
-        <li>Vítězné hodnoty: <code>lr=0,064</code>, <code>max_iter=218</code>, <code>max_leaf_nodes=38</code>, <code>min_samples_leaf=16</code>.</li>
-      </ul>
-    </div>
+  <div class="bottom-points">
+    <ul>
+      <li><strong>30 pokusů</strong> (<code>TPESampler</code>, 5-fold CV na <code>X_train</code>): ROC-AUC <strong>0,8786 &rarr; 0,8805</strong> (výchozí nastavení už bylo silné).</li>
+      <li>Největší vliv: <strong><code>max_leaf_nodes</code></strong> (&gt;50 %), pak <code>max_iter</code> a <code>min_samples_leaf</code>.</li>
+    </ul>
   </div>
   <div class="footer">
     <span>Predikce komerčního úspěchu videoher</span>
@@ -502,16 +372,15 @@
   </div>
 </section>
 
-<!-- SLIDE 7: THRESHOLD TUNING -->
+<!-- SLIDE 7 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">6</span> Ladění rozhodovacího prahu (CV out-of-fold)</h2>
-  <div class="cols-wide-left">
-    <div class="fig-box" style="margin-bottom: 0;">
-      <img src="figures/fig_4_threshold.png" style="max-height: 455px;" alt="Threshold tuning curve">
+  <h2><span>6.</span>Ladění rozhodovacího prahu (CV out-of-fold)</h2>
+  <div class="cols-chart">
+    <div class="fig" style="margin-bottom: 0;">
+      <img src="figures/fig_4_threshold.png" style="max-height: 455px;" alt="Ladeni prahu">
     </div>
     <div>
-      <table style="margin-bottom: 18px;">
+      <table style="margin-bottom: 24px;">
         <thead>
           <tr>
             <th>Varianta (CV)</th>
@@ -545,14 +414,11 @@
           </tr>
         </tbody>
       </table>
-      <div class="card">
-        <h3>Proč snížení prahu pomohlo nejvíc</h3>
-        <ul>
-          <li>Hledáno čistě na <strong>out-of-fold predikcích <code>X_train</code></strong> (na <code>X_test</code> se nesahalo).</li>
-          <li>Při prahu <strong>0,26</strong> vyskočil <strong>Recall ze 40 % &rarr; 61 %</strong> a <strong>F1 z 0,51 &rarr; 0,58</strong>.</li>
-          <li><code>ROC-AUC</code> (0,880) se nemění — práh mění jen 0/1 rozhodnutí, ne pravděpodobnosti.</li>
-        </ul>
-      </div>
+      <ul style="font-size: 19px;">
+        <li>Hledáno čistě na <code>X_train</code> (bez <code>X_test</code>)</li>
+        <li>Práh <strong>0,26</strong>: Recall <strong>40 % &rarr; 61 %</strong>, F1 <strong>0,51 &rarr; 0,58</strong></li>
+        <li><code>ROC-AUC</code> (0,880) se prahem nemění</li>
+      </ul>
     </div>
   </div>
   <div class="footer">
@@ -561,33 +427,32 @@
   </div>
 </section>
 
-<!-- SLIDE 8: FINAL TEST EVALUATION -->
+<!-- SLIDE 8 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">7</span> Finální vyhodnocení na uzamčeném Test setu</h2>
-  <div class="kpi-row">
-    <div class="kpi highlight">
-      <div class="val">0,893</div>
-      <div class="lbl">Test ROC-AUC (CV: 0,880)</div>
+  <h2><span>7.</span>Finální vyhodnocení na Test setu</h2>
+  <div class="metrics-strip">
+    <div class="metric-item">
+      <div class="v">0,893</div>
+      <div class="k">Test ROC-AUC (CV: 0,880)</div>
     </div>
-    <div class="kpi highlight">
-      <div class="val">0,634</div>
-      <div class="lbl">Test PR-AUC (5&times; nad náhodou)</div>
+    <div class="metric-item">
+      <div class="v">0,634</div>
+      <div class="k">Test PR-AUC (náhoda: 0,124)</div>
     </div>
-    <div class="kpi highlight">
-      <div class="val">0,589</div>
-      <div class="lbl">Test F1 (při prahu 0,26)</div>
+    <div class="metric-item">
+      <div class="v">0,589</div>
+      <div class="k">Test F1 (práh 0,26)</div>
     </div>
-    <div class="kpi">
-      <div class="val">61,2 % / 56,7 %</div>
-      <div class="lbl">Recall / Precision na Testu</div>
+    <div class="metric-item">
+      <div class="v">61,2 % / 56,7 %</div>
+      <div class="k">Recall / Precision</div>
     </div>
   </div>
-  <div class="fig-box" style="margin-bottom: 10px;">
-    <img src="figures/fig_5_confusion.png" style="max-height: 315px;" alt="Confusion matrix comparison">
+  <div class="fig" style="margin-bottom: 14px;">
+    <img src="figures/fig_5_confusion.png" style="max-height: 335px;" alt="Confusion Matrix">
   </div>
-  <div class="small-note" style="color: #1e293b; font-size: 18px; text-align: center;">
-    <strong>Kontrola přeučení:</strong> výsledky na neviděném Test setu (3 343 her, 415 hitů) drží i mírně převyšují CV. S prahem 0,26 model zachytil <strong>254 hitů místo 163</strong> (+91 hitů) za cenu 194 False Positives (místo 58).
+  <div style="text-align: center; font-size: 18.5px; color: #374151;">
+    Jednorázový test na <strong>3 343 hrách (415 hitů)</strong> — <strong>bez přeučení</strong>. Práh 0,26 chytil <strong>254 hitů místo 163</strong> (+91).
   </div>
   <div class="footer">
     <span>Predikce komerčního úspěchu videoher</span>
@@ -595,37 +460,26 @@
   </div>
 </section>
 
-<!-- SLIDE 9: PERMUTATION IMPORTANCE & ERROR ANALYSIS -->
+<!-- SLIDE 9 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">8</span> Důležitost příznaků a Error Analysis</h2>
-  <div class="cols-wide-right">
+  <h2><span>8.</span>Důležitost příznaků a Error Analysis</h2>
+  <div class="cols-err">
     <div>
-      <div class="fig-box" style="margin-bottom: 10px;">
-        <img src="figures/fig_6_perm.png" style="max-height: 335px;" alt="Permutation importance">
+      <div class="fig" style="margin-bottom: 8px;">
+        <img src="figures/fig_6_perm.png" style="max-height: 370px;" alt="Permutation Importance">
       </div>
-      <div class="card" style="padding: 13px 16px;">
-        <ul style="font-size: 16.5px;">
-          <li>Nejvíc rozhoduje <strong><code>Publisher</code> (0,075)</strong> a <strong><code>Critic_Score</code> (0,064)</strong>; nejméně <code>User_Score</code>, <code>Developer</code>, <code>Rating</code>.</li>
-          <li>Ukazuje chování natrénovaného modelu, ne přímou kauzalitu.</li>
-        </ul>
+      <div style="font-size: 16.5px; color: #4b5563; text-align: center;">
+        Top: <strong>Publisher</strong> (0,075), <strong>Critic_Score</strong> (0,064) — nejde o kauzalitu
       </div>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 12px;">
-      <div class="card warn" style="padding: 14px 18px;">
-        <h3>False Positives (194) &amp; False Negatives (161)</h3>
-        <ul style="font-size: 17px;">
-          <li><strong>FP:</strong> kritiky chválené hry s nižšími prodeji (<em>ICO</em> skóre 90, <em>Doom 3</em> PC) a těsné případy pod 1M (<em>DiRT 2</em>: 0,99M).</li>
-          <li><strong>FN:</strong> bundly ke konzoli (<em>Kinect Adventures!</em> 21,8M při skóre 61) a velké značky bez <code>Critic_Score</code> (<em>Call of Duty: BO3</em>, <em>FIFA 12</em>, <em>Minecraft</em>).</li>
-        </ul>
-      </div>
-      <div class="card" style="padding: 14px 18px; border-left-color: #dc2626; background: #fef2f2;">
-        <h3>Hlavní slabina a chybovost podle žánru</h3>
-        <ul style="font-size: 17px;">
-          <li><strong>Chybějící <code>Critic_Score</code>:</strong> bez něj padá Recall ze <strong>66,6 % na 49,2 %</strong> (klíčový příznak chybí u půlky dat).</li>
-          <li><strong>Žánry:</strong> nejvyšší chybovost u <em>Platform (18 %)</em>, <em>Sports (15 %)</em> a <em>Shooter (14 %)</em>; nejnižší u <em>Adventure (2 %)</em> a <em>Strategy (4 %)</em>.</li>
-        </ul>
-      </div>
+    <div>
+      <h3>Kde model selhává</h3>
+      <ul style="font-size: 19px; line-height: 1.55;">
+        <li><strong>False Positives (194):</strong> kritiky chválené hry s nižšími prodeji (<em>ICO</em>, <em>Doom 3</em> PC), hry těsně pod 1M (<em>DiRT 2</em>: 0,99M)</li>
+        <li><strong>False Negatives (161):</strong> bundly ke konzoli (<em>Kinect Adventures!</em> 21,8M) a velké značky bez <code>Critic_Score</code> (<em>CoD: BO3</em>, <em>FIFA 12</em>, <em>Minecraft</em>)</li>
+        <li><strong>Chybějící <code>Critic_Score</code>:</strong> Recall klesá <strong>66,6 % &rarr; 49,2 %</strong></li>
+        <li><strong>Žánry:</strong> nejvíc chyb u <em>Platform</em> (18 %), <em>Sports</em> (15 %), <em>Shooter</em> (14 %); nejmíň <em>Adventure</em> (2 %)</li>
+      </ul>
     </div>
   </div>
   <div class="footer">
@@ -634,38 +488,30 @@
   </div>
 </section>
 
-<!-- SLIDE 10: CONCLUSION & LIMITATIONS -->
+<!-- SLIDE 10 -->
 <section class="slide">
-  <div class="top-bar"></div>
-  <h2><span class="num-badge">9</span> Závěr, limitace a možnosti zlepšení</h2>
-  <div class="cols-2">
-    <div class="card green">
-      <h3>Co projekt ukázal</h3>
+  <h2><span>9.</span>Závěr a limitace</h2>
+  <div class="cols-2" style="margin-top: 14px;">
+    <div>
+      <h3>Hlavní výsledky</h3>
       <ul>
-        <li>Naladěný <strong>HistGradientBoosting</strong> s optimálním prahem <strong>0,26</strong> dosáhl na test setu <strong>ROC-AUC 0,893</strong>, <strong>PR-AUC 0,634</strong> a <strong>F1 0,589</strong> bez známek přeučení.</li>
-        <li>U nevyvážené klasifikace (12,4 % hitů) nestačí accuracy — zásadní posun (+21 p.b. v Recallu) přineslo až <strong>ladění rozhodovacího prahu</strong>.</li>
-        <li>Důsledná prevence <strong>data leakage</strong> (vyřazení regionálních prodejů a <code>User_Count</code>, split před transformacemi, <code>Pipeline</code> uvnitř CV) zajistila realistický výsledek.</li>
+        <li><strong>HistGradientBoosting</strong> + práh <strong>0,26</strong>:<br>Test <strong>ROC-AUC 0,893</strong>, <strong>PR-AUC 0,634</strong>, <strong>F1 0,589</strong></li>
+        <li>Model se nepřeučil (Test odpovídá CV)</li>
+        <li>Největší praktický posun u nevyvážených dat přineslo <strong>ladění prahu</strong> (Recall +21 p.b.)</li>
       </ul>
     </div>
-    <div style="display: flex; flex-direction: column; gap: 16px;">
-      <div class="card warn">
-        <h3>Limitace datasetu</h3>
-        <ul>
-          <li><strong>Chybějící <code>Critic_Score</code> u 51 % her</strong> přímo sráží Recall.</li>
-          <li><strong>Krabicové konzolové prodeje:</strong> chybí digitální, PC a mobilní prodeje (např. <em>Minecraft</em> PS4 jen 4,32M, <em>Doom 3</em> PC 0,10M).</li>
-          <li>V datech chybí marketingový rozpočet, síla herní série a informace o bundlech ke konzolím.</li>
-        </ul>
-      </div>
-      <div class="card">
-        <h3>Jak model nejvíc zlepšit</h3>
-        <ul>
-          <li>Doplnit chybějící <code>Critic_Score</code> z externích zdrojů (Metacritic / OpenCritic) a přidat příznak herní série a digitální distribuce.</li>
-        </ul>
-      </div>
+    <div>
+      <h3>Limitace a další krok</h3>
+      <ul>
+        <li>51 % chybějících <code>Critic_Score</code> (hlavní zdroj chyb)</li>
+        <li>Krabicové konzolové prodeje — chybí digitál, PC a mobily (např. <em>Minecraft</em> PS4 jen 4,32M)</li>
+        <li>Chybí marketing, síla série a bundle status</li>
+        <li><strong>Další krok:</strong> doplnit chybějící recenze z externích zdrojů a digitální prodeje</li>
+      </ul>
     </div>
   </div>
   <div class="footer">
-    <span>Predikce komerčního úspěchu videoher — Děkuji za pozornost</span>
+    <span>Děkuji za pozornost</span>
     <span>10 / 10</span>
   </div>
 </section>
